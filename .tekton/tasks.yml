@@ -55,8 +55,12 @@ spec:
       script: |
         #!/bin/sh
         set -e
+        echo "Copying sources to local scratch space..."
+        mkdir -p /tmp/app
+        cp -r package.json package-lock.json .eslintrc.js src tests /tmp/app/
+        cd /tmp/app
         echo "Installing dependencies..."
-        npm ci
+        npm ci --no-audit --no-fund
         echo "Running ESLint..."
         npx eslint $(params.args)
 
@@ -81,7 +85,11 @@ spec:
       script: |
         #!/bin/sh
         set -e
+        echo "Copying sources to local scratch space..."
+        mkdir -p /tmp/app
+        cp -r package.json package-lock.json src tests /tmp/app/
+        cd /tmp/app
         echo "Installing dependencies..."
-        npm ci
+        npm ci --no-audit --no-fund
         echo "Running Jest tests..."
         npm test -- $(params.args)
